@@ -1,0 +1,48 @@
+# Build artifacts
+**/bin/
+**/obj/
+**/out/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# IDEs and editors
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+!README.md
+
+# Tests
+**/TestResults/
+
+# Node modules (if any)
+node_modules/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Docker files (no need to copy into build context)
+Dockerfile*
+docker-compose*
+.dockerignore

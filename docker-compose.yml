@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-task-manager-api
+    ports:
+      - "5192:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/tasks.db
+      - Ollama__BaseUrl=http://host.docker.internal:11434
+      - Ollama__Model=llama3.2
+      - Ollama__TimeoutSeconds=60
+    restart: unless-stopped
+    networks:
+      - ai-task-manager-network
+
+networks:
+  ai-task-manager-network:
+    driver: bridge
+
+volumes:
+  data:

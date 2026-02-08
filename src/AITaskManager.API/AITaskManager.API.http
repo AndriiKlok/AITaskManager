@@ -1,0 +1,92 @@
+@baseUrl = http://localhost:5192
+@contentType = application/json
+
+### Health Check - Test if API is running
+GET {{baseUrl}}/swagger
+
+###
+
+### 1. Create Task from Text (AI Parsing) - Main Feature
+POST {{baseUrl}}/api/tasks/parse
+Content-Type: {{contentType}}
+
+{
+  "text": "Call client tomorrow, high priority, assign to Alex"
+}
+
+###
+
+### 2. Create Task - Complex Example
+POST {{baseUrl}}/api/tasks/parse
+Content-Type: {{contentType}}
+
+{
+  "text": "Fix login bug by next Monday, assign to Sarah, users cannot authenticate with Google OAuth, critical priority"
+}
+
+###
+
+### 3. Create Task - Simple Example
+POST {{baseUrl}}/api/tasks/parse
+Content-Type: {{contentType}}
+
+{
+  "text": "Buy milk"
+}
+
+###
+
+### 4. Get All Tasks
+GET {{baseUrl}}/api/tasks
+
+###
+
+### 5. Get All Tasks - Filter by Priority (High)
+GET {{baseUrl}}/api/tasks?priority=High
+
+###
+
+### 6. Get All Tasks - Filter by Completed
+GET {{baseUrl}}/api/tasks?isCompleted=false
+
+###
+
+### 7. Get All Tasks - Filter by Assignee
+GET {{baseUrl}}/api/tasks?assignedTo=Alex
+
+###
+
+### 8. Get Task by ID (replace 1 with actual task ID)
+GET {{baseUrl}}/api/tasks/1
+
+###
+
+### 9. Update Task
+PUT {{baseUrl}}/api/tasks/1
+Content-Type: {{contentType}}
+
+{
+  "title": "Updated task title",
+  "description": "Updated description with more details",
+  "priority": "Medium",
+  "deadline": "2026-02-15T00:00:00Z",
+  "assignedTo": "John",
+  "category": "Development"
+}
+
+###
+
+### 10. Mark Task as Completed
+PATCH {{baseUrl}}/api/tasks/1/complete
+
+###
+
+### 11. Delete Task
+DELETE {{baseUrl}}/api/tasks/1
+
+###
+
+### 12. Get Statistics
+GET {{baseUrl}}/api/tasks/stats
+
+###
